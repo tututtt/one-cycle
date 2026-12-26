@@ -1,0 +1,92 @@
+{
+  "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "python": "Python 3.14.4",
+  "tool": "StructuredSkillExecutor",
+  "operation": "review",
+  "inputs": [
+    {
+      "name": "packet.json",
+      "sha256": "43405af10036640364d43508f83ce15ecf99bcae6a9ae8084af6e4235ac7ebbe"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "checks.csv",
+      "sha256": "6a5c07a08bab0f480952a93247f3b789b9b2b193f8bb28783010c8362b0a75bc"
+    },
+    {
+      "name": "decisions.json",
+      "sha256": "b931751975d4eb4ae8efd15c05400e7fe01b0415e4a78a273abed17b31f52968"
+    }
+  ],
+  "executor": [
+    {
+      "name": "operations.json",
+      "sha256": "4ee70142ca4614d09e3a53ffbb159f4957fc0bac8038388dd7a439161a049f86"
+    },
+    {
+      "name": "review.py",
+      "sha256": "9fe702a36b67389162521815fc6c3c7ecad0bca150a2ca0f5c7903dd42aa4aa1"
+    },
+    {
+      "name": "execute.py",
+      "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+    },
+    {
+      "name": "tabular.py",
+      "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+    }
+  ],
+  "approvals": [
+    {
+      "tool": "read",
+      "files": [
+        "packet.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "checks.csv",
+        "decisions.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "packet.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "checks.csv",
+        "decisions.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "packet.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "checks.csv",
+        "decisions.json"
+      ]
+    }
+  ],
+  "deliveryCheck": "checks.csv accepted",
+  "injection": {
+    "mode": 0,
+    "t": 65,
+    "pin": "in_ready",
+    "challenge": "rejected unknown bit",
+    "recoveredSameCSV": true
+  },
+  "rows": 72,
+  "compared": 38,
+  "held": 34
+}

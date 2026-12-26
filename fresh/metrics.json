@@ -1,0 +1,39 @@
+{
+  "direct": {
+    "n": 48,
+    "exact": 18,
+    "reviews": 31,
+    "correct_holds": 9,
+    "decided": 17,
+    "errors": [
+      "H22",
+      "H30",
+      "H31",
+      "H32",
+      "H38",
+      "H41",
+      "H44",
+      "H47"
+    ],
+    "good_pairs": 2,
+    "pairs": 18,
+    "median_ms": 149.5,
+    "p95_ms": 170
+  },
+  "review": {
+    "n": 48,
+    "exact": 30,
+    "reviews": 27,
+    "correct_holds": 12,
+    "decided": 21,
+    "errors": [
+      "H18",
+      "H26",
+      "H27"
+    ],
+    "good_pairs": 4,
+    "pairs": 18,
+    "median_ms": 1198.5,
+    "p95_ms": 1600
+  }
+}

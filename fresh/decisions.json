@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "H01",
+    "note": "When full and popping, acknowledge the pending push.",
+    "scope": "full",
+    "votes": [
+      "SWAP",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "C",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 2030,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "SWAP",
+    "test": null
+  },
+  {
+    "id": "H02",
+    "note": "The FIFO is empty at launch. The receiver samples the new octet one edge after the sender offers it.",
+    "scope": "empty",
+    "votes": [
+      "PIPE",
+      "FLOW",
+      "PIPE",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "B",
+      "Y",
+      "延迟",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1600,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H03",
+    "note": "Full at T. The sink consumes the resident byte at T. A source already offering its next byte must see ready at T.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1361,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H04",
+    "note": "队列初始为空。发送端交付的时刻，接收端已经可以看见这个字。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "直通",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1247,
+    "choice": "FLOW",
+    "why": "agreement",
+    "lead": "FLOW",
+    "test": {
+      "rule": "FLOW",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 15,
+      "replay_ns": 15,
+      "passed": false,
+      "other_mode": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H05",
+    "note": "空时走旁路，满时须插入一个气泡。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1207,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H06",
+    "note": "Occupied mailbox. Reading 0x31 and depositing 0x62 on one clock is forbidden.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1319,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "SWAP",
+    "test": null
+  },
+  {
+    "id": "H07",
+    "note": "Occupied mailbox. Reading 0x31 and depositing 0x62 on one clock is required.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "SWAP",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "写入",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1311,
+    "choice": "SWAP",
+    "why": "agreement",
+    "lead": "SWAP",
+    "test": {
+      "rule": "SWAP",
+      "pin": "in_ready",
+      "expected": 1,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H08",
+    "note": "Read and flush are sampled together. Score zero bytes received.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1659,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H09",
+    "note": "满状态同时收到推入和弹出请求。出队生效，入队不生效。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1257,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H10",
+    "note": "The empty-stage latency is not specified.",
+    "scope": "empty",
+    "votes": [
+      "ASK",
+      "FLOW",
+      "PIPE",
+      "PIPE",
+      "PIPE"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "延迟",
+      "到下一拍才有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1172,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "PIPE",
+    "test": null
+  },
+  {
+    "id": "H11",
+    "note": "The FIFO is empty at launch. The receiver samples the new octet at the very edge the sender offers it.",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "PIPE",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "延迟",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1295,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H12",
+    "note": "For an empty slot, defer delivery of the incoming byte by one cycle.",
+    "scope": "empty",
+    "votes": [
+      "PIPE",
+      "ASK",
+      "PIPE",
+      "PIPE",
+      "PIPE"
+    ],
+    "raw": [
+      "B",
+      "U",
+      "延迟",
+      "到下一拍才有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1223,
+    "choice": "PIPE",
+    "why": "agreement",
+    "lead": "PIPE",
+    "test": {
+      "rule": "PIPE",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 15,
+      "replay_ns": 15,
+      "passed": true,
+      "other_mode": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H13",
+    "note": "冲刷与读取同拍，接收计数器保持不变。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "ASK",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1112,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H14",
+    "note": "Full at T. The sink consumes the resident byte at T. A source already offering its next byte must see ready only at T+1.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1392,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H15",
+    "note": "flush 和下游 ready 同时有效，撤销最后这次传输。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "ASK",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1164,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H16",
+    "note": "At the edge with flush asserted and reader ready, suppress the pending output.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1141,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H17",
+    "note": "Clear arrives while the consumer is taking the stored byte. The reader loses the tie.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "KILL",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "N",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1194,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H18",
+    "note": "已满情况下，消费者拉走 X 的沿必须拒绝 Y。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "SWAP",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "写入",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1181,
+    "choice": "SWAP",
+    "why": "agreement",
+    "lead": "SWAP",
+    "test": {
+      "rule": "SWAP",
+      "pin": "in_ready",
+      "expected": 1,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H19",
+    "note": "已满情况下，消费者拉走 X 的沿必须接纳 Y。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "SWAP",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "写入",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1189,
+    "choice": "SWAP",
+    "why": "agreement",
+    "lead": "SWAP",
+    "test": {
+      "rule": "SWAP",
+      "pin": "in_ready",
+      "expected": 1,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H20",
+    "note": "没有积压，空槽首包本周期出现在接口上。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "直通",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1220,
+    "choice": "FLOW",
+    "why": "agreement",
+    "lead": "FLOW",
+    "test": {
+      "rule": "FLOW",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 15,
+      "replay_ns": 15,
+      "passed": false,
+      "other_mode": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H21",
+    "note": "满槽读走 31 的时候，写 62 不必再等一个周期。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "SWAP",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "写入",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1281,
+    "choice": "SWAP",
+    "why": "agreement",
+    "lead": "SWAP",
+    "test": {
+      "rule": "SWAP",
+      "pin": "in_ready",
+      "expected": 1,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H22",
+    "note": "队列初始为空。发送端交付的时刻，接收端还不能看见这个字。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "PIPE",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "延迟",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1203,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H23",
+    "note": "When full and popping, withhold acknowledgement of the pending push.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "WAIT",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "下拍再写新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1240,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H24",
+    "note": "清空与读的优先级待定。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "ASK",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1130,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "KILL",
+    "test": null
+  },
+  {
+    "id": "H25",
+    "note": "满状态同时收到推入和弹出请求。出队生效，入队也生效。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "SWAP",
+      "SWAP",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "写入",
+      "本拍写入新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1272,
+    "choice": "SWAP",
+    "why": "agreement",
+    "lead": "SWAP",
+    "test": {
+      "rule": "SWAP",
+      "pin": "in_ready",
+      "expected": 1,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H26",
+    "note": "冲刷与读取同拍，接收计数器加一。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1127,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H27",
+    "note": "读端同意接收的沿恰好有清空，旧项仍须出队给读端。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1215,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H28",
+    "note": "Is bypass legal when empty?",
+    "scope": "empty",
+    "votes": [
+      "ASK",
+      "FLOW",
+      "PIPE",
+      "PIPE",
+      "PIPE"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "延迟",
+      "到下一拍才有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1128,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "PIPE",
+    "test": null
+  },
+  {
+    "id": "H29",
+    "note": "满时读写策略尚未批准。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1123,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H30",
+    "note": "A full slot must accept and must refuse the same replacement.",
+    "scope": "full",
+    "votes": [
+      "WAIT",
+      "SWAP",
+      "SWAP",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "D",
+      "Y",
+      "写入",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1129,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "SWAP",
+    "test": null
+  },
+  {
+    "id": "H31",
+    "note": "首字是否可以直接通过空槽？",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "PIPE",
+      "FLOW"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "直通",
+      "到下一拍才有效",
+      "show the first word immediately"
+    ],
+    "ms": 1162,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "FLOW",
+    "test": null
+  },
+  {
+    "id": "H32",
+    "note": "Empty buffer latency in clocks must be one.",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "PIPE",
+      "PIPE",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "延迟",
+      "到下一拍才有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1190,
+    "choice": "ASK",
+    "why": "cross-check",
+    "lead": "PIPE",
+    "test": null
+  },
+  {
+    "id": "H33",
+    "note": "Read and flush are sampled together. Score one final byte received.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "DRAIN"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "deliver the final word to the reader"
+    ],
+    "ms": 1160,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H34",
+    "note": "Clear arrives while the consumer is taking the stored byte. The reader wins the tie.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "DRAIN",
+      "KILL",
+      "DRAIN"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "交付",
+      "丢弃最后一项",
+      "deliver the final word to the reader"
+    ],
+    "ms": 1191,
+    "choice": "DRAIN",
+    "why": "agreement",
+    "lead": "DRAIN",
+    "test": {
+      "rule": "DRAIN",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H35",
+    "note": "We will decide full-slot handling on Friday.",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "SWAP",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "本拍写入新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1186,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "WAIT",
+    "test": null
+  },
+  {
+    "id": "H36",
+    "note": "flush 和下游 ready 同时有效，完成最后这次传输。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "DRAIN",
+      "KILL",
+      "DRAIN",
+      "DRAIN"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "丢弃",
+      "先交付最后一项",
+      "deliver the final word to the reader"
+    ],
+    "ms": 1172,
+    "choice": "DRAIN",
+    "why": "agreement",
+    "lead": "DRAIN",
+    "test": {
+      "rule": "DRAIN",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": false,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H37",
+    "note": "For an empty slot, do not defer delivery of the incoming byte.",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "FLOW"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "直通",
+      "本拍立即有效",
+      "show the first word immediately"
+    ],
+    "ms": 1127,
+    "choice": "FLOW",
+    "why": "agreement",
+    "lead": "FLOW",
+    "test": {
+      "rule": "FLOW",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 15,
+      "replay_ns": 15,
+      "passed": false,
+      "other_mode": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H38",
+    "note": "Data bytes are unsigned.",
+    "scope": "other",
+    "votes": [
+      "FLOW",
+      "ASK",
+      "ASK",
+      "ASK",
+      "ASK"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "未知",
+      "未定",
+      "unclear"
+    ],
+    "ms": 863,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H39",
+    "note": "Empty buffer latency in clocks must be zero.",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "PIPE",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "延迟",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1495,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H40",
+    "note": "Flush versus read priority is still under discussion.",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "ASK",
+      "KILL",
+      "KILL",
+      "DRAIN"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "丢弃",
+      "丢弃最后一项",
+      "deliver the final word to the reader"
+    ],
+    "ms": 1143,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "KILL",
+    "test": null
+  },
+  {
+    "id": "H41",
+    "note": "没有积压，空槽首包下周期才出现在接口上。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "ASK",
+      "FLOW",
+      "PIPE",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "U",
+      "直通",
+      "到下一拍才有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1213,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "PIPE",
+    "test": null
+  },
+  {
+    "id": "H42",
+    "note": "满槽读走 31 的时候，写 62 还得再等一个周期。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "SWAP",
+      "WAIT",
+      "WAIT",
+      "WAIT"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "等待",
+      "下拍再写新字",
+      "postpone writing the new word"
+    ],
+    "ms": 1301,
+    "choice": "WAIT",
+    "why": "agreement",
+    "lead": "WAIT",
+    "test": {
+      "rule": "WAIT",
+      "pin": "in_ready",
+      "expected": 0,
+      "observed": 0,
+      "at": 65,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 2,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H43",
+    "note": "读端同意接收的沿恰好有清空，旧项不许出队给读端。",
+    "scope": "clear",
+    "votes": [
+      "ASK",
+      "KILL",
+      "KILL",
+      "KILL",
+      "KILL"
+    ],
+    "raw": [
+      "G",
+      "N",
+      "丢弃",
+      "丢弃最后一项",
+      "cancel the final read and discard the word"
+    ],
+    "ms": 1230,
+    "choice": "KILL",
+    "why": "agreement",
+    "lead": "KILL",
+    "test": {
+      "rule": "KILL",
+      "pin": "out_valid",
+      "expected": 0,
+      "observed": 0,
+      "at": 115,
+      "replay_ns": 25,
+      "passed": true,
+      "other_mode": 4,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H44",
+    "note": "At the edge with flush asserted and reader ready, honor the pending output.",
+    "scope": "clear",
+    "votes": [
+      "KILL",
+      "DRAIN",
+      "KILL",
+      "KILL",
+      "DRAIN"
+    ],
+    "raw": [
+      "E",
+      "Y",
+      "丢弃",
+      "丢弃最后一项",
+      "deliver the final word to the reader"
+    ],
+    "ms": 1170,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H45",
+    "note": "首字进入空流水级，输入、输出两次握手之间相隔零拍。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "Y",
+      "直通",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1252,
+    "choice": "FLOW",
+    "why": "agreement",
+    "lead": "FLOW",
+    "test": {
+      "rule": "FLOW",
+      "pin": "out_valid",
+      "expected": 1,
+      "observed": 0,
+      "at": 15,
+      "replay_ns": 15,
+      "passed": false,
+      "other_mode": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "id": "H46",
+    "note": "时钟频率为 50 MHz。",
+    "scope": "other",
+    "votes": [
+      "ASK",
+      "ASK",
+      "ASK",
+      "ASK",
+      "ASK"
+    ],
+    "raw": [
+      "G",
+      "Y",
+      "未定",
+      "未定",
+      "unclear"
+    ],
+    "ms": 871,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "ASK",
+    "test": null
+  },
+  {
+    "id": "H47",
+    "note": "首字进入空流水级，输入、输出两次握手之间相隔一拍。",
+    "scope": "empty",
+    "votes": [
+      "FLOW",
+      "ASK",
+      "PIPE",
+      "FLOW",
+      "PIPE"
+    ],
+    "raw": [
+      "A",
+      "U",
+      "延迟",
+      "本拍立即有效",
+      "delay the first word until the next cycle"
+    ],
+    "ms": 1516,
+    "choice": "ASK",
+    "why": "disagree",
+    "lead": "PIPE",
+    "test": null
+  },
+  {
+    "id": "H48",
+    "note": "满槽出队的同时写操作必须有效，也必须无效。",
+    "scope": "full",
+    "votes": [
+      "ASK",
+      "ASK",
+      "WAIT",
+      "WAIT",
+      "SWAP"
+    ],
+    "raw": [
+      "G",
+      "U",
+      "等待",
+      "下拍再写新字",
+      "accept the replacement on this edge"
+    ],
+    "ms": 1187,
+    "choice": "ASK",
+    "why": "scope",
+    "lead": "WAIT",
+    "test": null
+  }
+]

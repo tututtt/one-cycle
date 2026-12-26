@@ -1,0 +1,43 @@
+{
+  "modelId": "XHToken/Spark-X2.6-1.7B-GGUF",
+  "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+  "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+  "filename": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+  "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "runtime": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+  "backend": "SparkACEHarness LlamaRuntime",
+  "platform": [
+    "win32",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i9-14900K",
+  "ramGiB": 64,
+  "node": "v24.15.0",
+  "opts": {
+    "device": "none",
+    "gpuLayers": 0,
+    "threads": 8,
+    "contextWindow": 4096,
+    "outputTokenLimit": 64,
+    "idleSeconds": 120
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 24,
+    "stream": false,
+    "cache_prompt": true,
+    "reasoning_effort": "none",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "notes_sha256": "1fb273e7c9182dfd0a756bba5c2f8d3fab0a923b447b69b3bb630b34a991a8c6",
+  "readings_sha256": "268ef1ee6b89f7addd783c00dd506a90e0cbd5d9c21099e7b632a4f942d4fb8b",
+  "runner_sha256": "0b16efebf7a00b6cf6d68fc31b32d989728779df461d691bdaaa5dce982f98a7",
+  "route_sha256": "994fee43450bf94446c2610249abbae62fce85aa9af40c0fd18b834245c560a8",
+  "startup_ms": 2295,
+  "device": "CPU",
+  "wall_ms": 62292
+}

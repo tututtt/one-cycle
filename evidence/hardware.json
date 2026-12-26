@@ -1,0 +1,1864 @@
+{
+  "facts": {
+    "sim": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+    "proof": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "sources": {
+      "probe.sv": "21160d65029d7847434f84d9c9a37f7767a9747ddde06e7b6716a2234b771a24",
+      "proof.v": "65e91330ce3610c31f6b4ad9fd93eb2451f9e950926153cdfa3bb1c981f27015",
+      "slot.v": "9e332a5a9572be2eeef201658e2caf4ea7458ce15a1e010ac393a7397b89719b",
+      "witness.sv": "ed36b321f84e813826fa23eb27454b469a916025159478892057fcdd61effc60"
+    }
+  },
+  "captures": [
+    {
+      "mode": 0,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 178,
+          "full": 0
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        }
+      ],
+      "vcd_sha256": "cb20c88f7e5a02f6496d3e872841be91360600f5a0e4c353cdd2f3f6cd3c4945"
+    },
+    {
+      "mode": 1,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 178,
+          "full": 0
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        }
+      ],
+      "vcd_sha256": "f86590a0f19d25b41f27c019e259ce55307b34a08467e8491e17bdc6857b95ac"
+    },
+    {
+      "mode": 2,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        }
+      ],
+      "vcd_sha256": "1c93963e303e06de463fa4b7413bb1c4e5fdb7dd7f65bb2d05406839e7a556ee"
+    },
+    {
+      "mode": 3,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        }
+      ],
+      "vcd_sha256": "414c26be643cf512cd1a7793e24c018b51c052fe18f72903469b159e2656a947"
+    },
+    {
+      "mode": 4,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 178,
+          "full": 0
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        }
+      ],
+      "vcd_sha256": "34adca2a7fada9a3c2788674488d82dbe57d08acdc4784d8be397b75d3c66299"
+    },
+    {
+      "mode": 5,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 178,
+          "full": 0
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 0,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        }
+      ],
+      "vcd_sha256": "0bf69ff83fee5be1451f17916c57e6d5e18709f283dab64e33ee0ad4df016b54"
+    },
+    {
+      "mode": 6,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 0,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        }
+      ],
+      "vcd_sha256": "99ddc1a43e9873c4f44af447e161ba77d3782912637b9c24ad590610ba6e6043"
+    },
+    {
+      "mode": 7,
+      "rows": [
+        {
+          "t": 5,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": "x",
+          "full": "x"
+        },
+        {
+          "t": 15,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 25,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 35,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 45,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 55,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 65,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 178,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 75,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 178,
+          "full": 1
+        },
+        {
+          "t": 85,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 95,
+          "reset": 1,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 0,
+          "out_ready": 0,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        },
+        {
+          "t": 105,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 1,
+          "in_ready": 1,
+          "out_valid": 1,
+          "out_ready": 0,
+          "in_data": 161,
+          "out_data": 161,
+          "full": 0
+        },
+        {
+          "t": 115,
+          "reset": 0,
+          "flush": 1,
+          "in_valid": 0,
+          "in_ready": 0,
+          "out_valid": 1,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 161,
+          "full": 1
+        },
+        {
+          "t": 125,
+          "reset": 0,
+          "flush": 0,
+          "in_valid": 0,
+          "in_ready": 1,
+          "out_valid": 0,
+          "out_ready": 1,
+          "in_data": 0,
+          "out_data": 0,
+          "full": 0
+        }
+      ],
+      "tests": [
+        {
+          "rule": "FLOW",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": true
+        },
+        {
+          "rule": "PIPE",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 15,
+          "replay_ns": 15,
+          "passed": false
+        },
+        {
+          "rule": "SWAP",
+          "pin": "in_ready",
+          "expected": 1,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": true
+        },
+        {
+          "rule": "WAIT",
+          "pin": "in_ready",
+          "expected": 0,
+          "observed": 1,
+          "at": 65,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "KILL",
+          "pin": "out_valid",
+          "expected": 0,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": false
+        },
+        {
+          "rule": "DRAIN",
+          "pin": "out_valid",
+          "expected": 1,
+          "observed": 1,
+          "at": 115,
+          "replay_ns": 25,
+          "passed": true
+        }
+      ],
+      "vcd_sha256": "40317b7dfd0c9e30d84eba8ea66061b9fdf6e9c2f77e25cfbfea77e08afefe4f"
+    }
+  ],
+  "proofs": [
+    {
+      "mode": 0,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 1,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 2,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 3,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 4,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 5,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 6,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 7,
+      "fault": 0,
+      "proved": true,
+      "statement": "no model found: SUCCESS!",
+      "example": {}
+    },
+    {
+      "mode": 2,
+      "fault": 1,
+      "proved": false,
+      "statement": "model found: FAIL!",
+      "example": {
+        "clk": 0,
+        "flush": 0,
+        "full": 1,
+        "in_data": 147,
+        "in_valid": 1,
+        "out_ready": 1,
+        "reset": 0,
+        "saved": 131
+      }
+    },
+    {
+      "mode": 2,
+      "fault": 2,
+      "proved": false,
+      "statement": "model found: FAIL!",
+      "example": {
+        "clk": 0,
+        "flush": 0,
+        "full": 1,
+        "in_data": 87,
+        "in_valid": 1,
+        "out_ready": 0,
+        "reset": 0,
+        "saved": 12
+      }
+    },
+    {
+      "mode": 2,
+      "fault": 3,
+      "proved": false,
+      "statement": "model found: FAIL!",
+      "example": {
+        "clk": 0,
+        "flush": 1,
+        "full": 1,
+        "in_data": 146,
+        "in_valid": 0,
+        "out_ready": 1,
+        "reset": 0,
+        "saved": 128
+      }
+    }
+  ]
+}

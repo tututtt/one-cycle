@@ -1,0 +1,3596 @@
+{
+  "notes": [
+    {
+      "id": "N01",
+      "note": "缓存有数据且清空和读同拍，清空优先，接收方不能计数。",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 2286,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N02",
+      "note": "Use fall-through when empty and allow a full slot to accept a replacement on a pop.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "FLOW",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1666,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N03",
+      "note": "Nothing is stored. A new input must stay invisible at the output until after the first capturing edge.",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1616,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N04",
+      "note": "If flush and a read coincide, flush wins. Do not count an output.",
+      "pilot": "KILL",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1188,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N05",
+      "note": "本次清空与下游接收撞在一起，账本不应有这笔旧字传输。",
+      "pilot": "KILL",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1205,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N06",
+      "note": "An arriving sample finds an empty slot at cycle 9. Its earliest required departure is cycle 10.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "ASK",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "A",
+        "U",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1316,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N07",
+      "note": "A is buffered and the reader is ready when clear rises. Hand off A before emptying the stage.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "FLOW",
+        "DRAIN",
+        "KILL",
+        "DRAIN",
+        "KILL"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "丢弃",
+        "先交付最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1242,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N08",
+      "note": "一格已占用，读端取走当前项，发送方不用重试本拍所发的新项。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1319,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N09",
+      "note": "With a word stored, the handoff to the sink opens the input only in the following cycle.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1232,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N10",
+      "note": "缓存有数据且清空和读同拍，读优先，接收方照常计数。",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "KILL",
+        "KILL",
+        "DRAIN"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "丢弃",
+        "丢弃最后一项",
+        "deliver the final word to the reader"
+      ],
+      "ms": 1245,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N11",
+      "note": "A fills the only slot. On simultaneous read and write, count only the read as accepted.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1242,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N12",
+      "note": "Both ends are ready and the queue starts empty. The first byte crosses the entire stage in one handshake cycle.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1302,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N13",
+      "note": "There is no buffered word. We no longer require a register delay for the first word. Forward it now.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "show the first word immediately"
+      ],
+      "ms": 1214,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N14",
+      "note": "On the flush edge with an occupied register and ready sink, force out_valid to zero.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1223,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N15",
+      "note": "原设计在空槽时直达，这一版取消直通，让首字等一拍。",
+      "pilot": "PIPE",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "PIPE",
+        "PIPE",
+        "PIPE",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "延迟",
+        "到下一拍才有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1292,
+      "choice": "PIPE",
+      "why": "agreement",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N16",
+      "note": "A is buffered and the reader is ready when clear rises. Discard A without a handoff.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1229,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N17",
+      "note": "空缓存首字必须经寄存器，禁止当场握手。",
+      "pilot": "PIPE",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "PIPE",
+        "PIPE",
+        "PIPE",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "延迟",
+        "到下一拍才有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1200,
+      "choice": "PIPE",
+      "why": "agreement",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N18",
+      "note": "Both ends are ready and the queue starts empty. The first byte takes separate input and output handshake cycles.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1253,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N19",
+      "note": "一格已占用，读端取走当前项，发送方必须重试本拍所发的新项。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1277,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N20",
+      "note": "There is no buffered word. We no longer permit immediate forwarding of the first word. Register it first.",
+      "pilot": "PIPE",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "PIPE",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1294,
+      "choice": "PIPE",
+      "why": "agreement",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N21",
+      "note": "当前已满且下游 ready 为 1，此时 in_ready 须为 0。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "WAIT",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "下拍再写新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1279,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N22",
+      "note": "The stored item is about to leave as clear arrives. The reader must receive that item once.",
+      "pilot": "DRAIN",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "DRAIN",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "交付",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1236,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N23",
+      "note": "先前说清空时可以读最后一项，现在改为作废，不准读走。",
+      "pilot": "KILL",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1182,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N24",
+      "note": "空队列在第七拍收到新数据，下游就绪，读取发生在第八拍。",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1237,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N25",
+      "note": "缓存里已有甲。下游本拍取甲时，上游的乙也要在这个沿被接收。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1295,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N26",
+      "note": "空且 in_valid 拉高时，out_valid 同周期为低。",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "PIPE",
+        "PIPE",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "延迟",
+        "到下一拍才有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1278,
+      "choice": "PIPE",
+      "why": "agreement",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N27",
+      "note": "An older revision permitted one final handshake during flush. The current spec cancels that transfer.",
+      "pilot": "KILL",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1225,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N28",
+      "note": "之前队列为空，新来的第一个字必须下一拍才送到出口。",
+      "pilot": "PIPE",
+      "scope": "empty",
+      "votes": [
+        "PIPE",
+        "PIPE",
+        "PIPE",
+        "PIPE",
+        "PIPE"
+      ],
+      "raw": [
+        "B",
+        "N",
+        "延迟",
+        "到下一拍才有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1204,
+      "choice": "PIPE",
+      "why": "agreement",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N29",
+      "note": "Full with both ends requesting. Hold upstream ready low even when downstream is ready.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1186,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N30",
+      "note": "数据宽度固定为八位，时钟上升沿采样。",
+      "pilot": "ASK",
+      "scope": "other",
+      "votes": [
+        "ASK",
+        "ASK",
+        "ASK",
+        "ASK",
+        "ASK"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "未定",
+        "未定",
+        "pending"
+      ],
+      "ms": 924,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "ASK"
+    },
+    {
+      "id": "N31",
+      "note": "On the flush edge with an occupied register and ready sink, keep out_valid at one for that transfer.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "DRAIN"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "deliver the final word to the reader"
+      ],
+      "ms": 1813,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "KILL"
+    },
+    {
+      "id": "N32",
+      "note": "An empty slot must forward immediately and must also hide the word until the next cycle.",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "ASK",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1266,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N33",
+      "note": "本次清空与下游接收撞在一起，账本应有这笔旧字传输。",
+      "pilot": "DRAIN",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1205,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N34",
+      "note": "Nothing is stored. A new input must be visible at the output before the first capturing edge.",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1251,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N35",
+      "note": "缓存里已有甲。下游本拍取甲时，上游的乙要到下个沿才能被接收。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "下拍再写新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1342,
+      "choice": "WAIT",
+      "why": "agreement",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N36",
+      "note": "满槽、读端就绪，flush 拉高当拍 out_valid 保持为一。",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "KILL",
+        "KILL",
+        "DRAIN"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "丢弃",
+        "丢弃最后一项",
+        "deliver the final word to the reader"
+      ],
+      "ms": 1221,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N37",
+      "note": "同一条规格同时要求满时读走可补入，又明确说该拍禁止接收新字。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "ASK",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1305,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N38",
+      "note": "Full with both ends requesting. Assert upstream ready when downstream is ready.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1201,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N39",
+      "note": "空且 in_valid 拉高时，out_valid 同周期为高。",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1230,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N40",
+      "note": "With a word stored, the handoff to the sink also opens the input for this cycle.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1253,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N41",
+      "note": "下游已就绪，清空信号恰好到来，仍要交付槽内旧字。",
+      "pilot": "DRAIN",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "DRAIN",
+        "KILL",
+        "DRAIN"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "交付",
+        "丢弃最后一项",
+        "deliver the final word to the reader"
+      ],
+      "ms": 1225,
+      "choice": "DRAIN",
+      "why": "agreement",
+      "lead": "DRAIN"
+    },
+    {
+      "id": "N42",
+      "note": "A fills the only slot. Count simultaneous read and write as two accepted transfers.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "写入",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1212,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N43",
+      "note": "The proposed buffer removes the bubble at full occupancy. Keep the bubble on a successful pop.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "ASK",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1235,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N44",
+      "note": "When the FIFO is empty, either zero or one cycle of latency is acceptable.",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "PIPE",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "延迟",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1212,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "ASK"
+    },
+    {
+      "id": "N45",
+      "note": "满时同时读写，旧字读出，新字补位。",
+      "pilot": "SWAP",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "写入",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1205,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N46",
+      "note": "Our old buffer inserted a bubble at full occupancy. Remove that bubble on a successful pop.",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1199,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N47",
+      "note": "满槽、读端就绪，flush 拉高当拍 out_valid 置零。",
+      "pilot": "DRAIN",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "KILL",
+        "KILL",
+        "DRAIN"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "丢弃",
+        "丢弃最后一项",
+        "deliver the final word to the reader"
+      ],
+      "ms": 1242,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "ASK"
+    },
+    {
+      "id": "N48",
+      "note": "The reset value of the data bus is zero.",
+      "pilot": "ASK",
+      "scope": "other",
+      "votes": [
+        "ASK",
+        "ASK",
+        "ASK",
+        "ASK",
+        "ASK"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "未定",
+        "未定",
+        "unclear"
+      ],
+      "ms": 908,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "ASK"
+    },
+    {
+      "id": "N49",
+      "note": "The slot is occupied. If the reader takes A, the writer must be able to deposit B on that very edge.",
+      "pilot": "SWAP",
+      "scope": "full",
+      "votes": [
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "C",
+        "Y",
+        "写入",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1672,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N50",
+      "note": "当前已满且下游 ready 为 1，此时 in_ready 须为 1。",
+      "pilot": "SWAP",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "SWAP",
+        "SWAP"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "本拍写入新字",
+        "accept the replacement on this edge"
+      ],
+      "ms": 1260,
+      "choice": "SWAP",
+      "why": "agreement",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N51",
+      "note": "空队列在第七拍收到新数据，下游就绪，读取发生在第七拍。",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1225,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N52",
+      "note": "The stored item is about to leave as clear arrives. The reader must receive nothing.",
+      "pilot": "KILL",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1196,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N53",
+      "note": "If flush and a read coincide, the read wins. Count the last output.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "DRAIN",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1187,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N54",
+      "note": "下游已就绪，清空信号恰好到来，禁止交付槽内旧字。",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "N",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1206,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N55",
+      "note": "满时同时读写，只读旧字，本拍写请求不算成功。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "ASK",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "等待",
+        "下拍再写新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1265,
+      "choice": "WAIT",
+      "why": "agreement",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N56",
+      "note": "空时首字须打拍，满时允许同拍出队再入队。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "写入",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1280,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "SWAP"
+    },
+    {
+      "id": "N57",
+      "note": "先前说清空时最后一项作废，现在改为先让就绪的下游读走它。",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "DRAIN",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "先交付最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1306,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "KILL"
+    },
+    {
+      "id": "N58",
+      "note": "原设计在空槽时多等一拍，这一版取消等待，让首字直达。",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "show the first word immediately"
+      ],
+      "ms": 1239,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N59",
+      "note": "The slot is occupied. If the reader takes A, the writer must wait one more edge to deposit B.",
+      "pilot": "SWAP",
+      "scope": "full",
+      "votes": [
+        "SWAP",
+        "SWAP",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "raw": [
+        "C",
+        "Y",
+        "等待",
+        "下拍再写新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1328,
+      "choice": "ASK",
+      "why": "cross-check",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N60",
+      "note": "An arriving sample finds an empty slot at cycle 9. Its earliest required departure is cycle 9.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1280,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N61",
+      "note": "When empty with a valid input, keep out_valid low until the next cycle.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "ASK",
+        "PIPE",
+        "PIPE",
+        "PIPE"
+      ],
+      "raw": [
+        "A",
+        "U",
+        "延迟",
+        "到下一拍才有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1235,
+      "choice": "ASK",
+      "why": "cross-check",
+      "lead": "PIPE"
+    },
+    {
+      "id": "N62",
+      "note": "清空与输出握手同拍时，最后一个字到底算不算？",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1160,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "KILL"
+    },
+    {
+      "id": "N63",
+      "note": "空缓存首字不走寄存器，允许当场握手。",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "show the first word immediately"
+      ],
+      "ms": 1126,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N64",
+      "note": "已满时能否一进一出留到下一轮评审决定。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "ASK",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1207,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N65",
+      "note": "An older revision blocked all handshakes during flush. The current spec preserves the pending read on that edge.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1273,
+      "choice": "KILL",
+      "why": "agreement",
+      "lead": "KILL"
+    },
+    {
+      "id": "N66",
+      "note": "Should we permit the next write on the same edge that drains a full slot?",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "SWAP",
+        "SWAP",
+        "SWAP",
+        "WAIT",
+        "WAIT"
+      ],
+      "raw": [
+        "C",
+        "Y",
+        "写入",
+        "下拍再写新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1247,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "ASK"
+    },
+    {
+      "id": "N67",
+      "note": "Flush is synchronous. The relative priority of a pending read is unresolved.",
+      "pilot": "ASK",
+      "scope": "clear",
+      "votes": [
+        "ASK",
+        "ASK",
+        "KILL",
+        "KILL",
+        "KILL"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "丢弃",
+        "丢弃最后一项",
+        "cancel the final read and discard the word"
+      ],
+      "ms": 1204,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "KILL"
+    },
+    {
+      "id": "N68",
+      "note": "旧版满了就停写。新规要求读走那拍不再停写。",
+      "pilot": "SWAP",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "SWAP",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "Y",
+        "等待",
+        "下拍再写新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1281,
+      "choice": "WAIT",
+      "why": "agreement",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N69",
+      "note": "空槽下首字直通或者等一拍都可以。",
+      "pilot": "ASK",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1218,
+      "choice": "ASK",
+      "why": "scope",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N70",
+      "note": "之前队列为空，新来的第一个字本拍就要送到出口。",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "FLOW",
+        "PIPE"
+      ],
+      "raw": [
+        "A",
+        "Y",
+        "直通",
+        "本拍立即有效",
+        "delay the first word until the next cycle"
+      ],
+      "ms": 1184,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    },
+    {
+      "id": "N71",
+      "note": "旧版满了也能边读边写。新规要求读走那拍仍然停写。",
+      "pilot": "ASK",
+      "scope": "full",
+      "votes": [
+        "ASK",
+        "ASK",
+        "WAIT",
+        "SWAP",
+        "WAIT"
+      ],
+      "raw": [
+        "G",
+        "U",
+        "等待",
+        "本拍写入新字",
+        "postpone writing the new word"
+      ],
+      "ms": 1295,
+      "choice": "ASK",
+      "why": "disagree",
+      "lead": "WAIT"
+    },
+    {
+      "id": "N72",
+      "note": "When empty with a valid input, drive out_valid high immediately.",
+      "pilot": "FLOW",
+      "scope": "empty",
+      "votes": [
+        "FLOW",
+        "ASK",
+        "FLOW",
+        "FLOW",
+        "FLOW"
+      ],
+      "raw": [
+        "A",
+        "U",
+        "直通",
+        "本拍立即有效",
+        "show the first word immediately"
+      ],
+      "ms": 1143,
+      "choice": "FLOW",
+      "why": "agreement",
+      "lead": "FLOW"
+    }
+  ],
+  "hardware": {
+    "facts": {
+      "sim": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+      "proof": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+      "sources": {
+        "probe.sv": "21160d65029d7847434f84d9c9a37f7767a9747ddde06e7b6716a2234b771a24",
+        "proof.v": "65e91330ce3610c31f6b4ad9fd93eb2451f9e950926153cdfa3bb1c981f27015",
+        "slot.v": "9e332a5a9572be2eeef201658e2caf4ea7458ce15a1e010ac393a7397b89719b",
+        "witness.sv": "ed36b321f84e813826fa23eb27454b469a916025159478892057fcdd61effc60"
+      }
+    },
+    "captures": [
+      {
+        "mode": 0,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 178,
+            "full": 0
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          }
+        ],
+        "vcd_sha256": "cb20c88f7e5a02f6496d3e872841be91360600f5a0e4c353cdd2f3f6cd3c4945"
+      },
+      {
+        "mode": 1,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 178,
+            "full": 0
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          }
+        ],
+        "vcd_sha256": "f86590a0f19d25b41f27c019e259ce55307b34a08467e8491e17bdc6857b95ac"
+      },
+      {
+        "mode": 2,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          }
+        ],
+        "vcd_sha256": "1c93963e303e06de463fa4b7413bb1c4e5fdb7dd7f65bb2d05406839e7a556ee"
+      },
+      {
+        "mode": 3,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          }
+        ],
+        "vcd_sha256": "414c26be643cf512cd1a7793e24c018b51c052fe18f72903469b159e2656a947"
+      },
+      {
+        "mode": 4,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 178,
+            "full": 0
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          }
+        ],
+        "vcd_sha256": "34adca2a7fada9a3c2788674488d82dbe57d08acdc4784d8be397b75d3c66299"
+      },
+      {
+        "mode": 5,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 178,
+            "full": 0
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 0,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          }
+        ],
+        "vcd_sha256": "0bf69ff83fee5be1451f17916c57e6d5e18709f283dab64e33ee0ad4df016b54"
+      },
+      {
+        "mode": 6,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 0,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          }
+        ],
+        "vcd_sha256": "99ddc1a43e9873c4f44af447e161ba77d3782912637b9c24ad590610ba6e6043"
+      },
+      {
+        "mode": 7,
+        "rows": [
+          {
+            "t": 5,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": "x",
+            "full": "x"
+          },
+          {
+            "t": 15,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 25,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 35,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 45,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 55,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 65,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 178,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 75,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 178,
+            "full": 1
+          },
+          {
+            "t": 85,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 95,
+            "reset": 1,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 0,
+            "out_ready": 0,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          },
+          {
+            "t": 105,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 1,
+            "in_ready": 1,
+            "out_valid": 1,
+            "out_ready": 0,
+            "in_data": 161,
+            "out_data": 161,
+            "full": 0
+          },
+          {
+            "t": 115,
+            "reset": 0,
+            "flush": 1,
+            "in_valid": 0,
+            "in_ready": 0,
+            "out_valid": 1,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 161,
+            "full": 1
+          },
+          {
+            "t": 125,
+            "reset": 0,
+            "flush": 0,
+            "in_valid": 0,
+            "in_ready": 1,
+            "out_valid": 0,
+            "out_ready": 1,
+            "in_data": 0,
+            "out_data": 0,
+            "full": 0
+          }
+        ],
+        "tests": [
+          {
+            "rule": "FLOW",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": true
+          },
+          {
+            "rule": "PIPE",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 15,
+            "replay_ns": 15,
+            "passed": false
+          },
+          {
+            "rule": "SWAP",
+            "pin": "in_ready",
+            "expected": 1,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": true
+          },
+          {
+            "rule": "WAIT",
+            "pin": "in_ready",
+            "expected": 0,
+            "observed": 1,
+            "at": 65,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "KILL",
+            "pin": "out_valid",
+            "expected": 0,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": false
+          },
+          {
+            "rule": "DRAIN",
+            "pin": "out_valid",
+            "expected": 1,
+            "observed": 1,
+            "at": 115,
+            "replay_ns": 25,
+            "passed": true
+          }
+        ],
+        "vcd_sha256": "40317b7dfd0c9e30d84eba8ea66061b9fdf6e9c2f77e25cfbfea77e08afefe4f"
+      }
+    ],
+    "proofs": [
+      {
+        "mode": 0,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 1,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 2,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 3,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 4,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 5,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 6,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 7,
+        "fault": 0,
+        "proved": true,
+        "statement": "no model found: SUCCESS!",
+        "example": {}
+      },
+      {
+        "mode": 2,
+        "fault": 1,
+        "proved": false,
+        "statement": "model found: FAIL!",
+        "example": {
+          "clk": 0,
+          "flush": 0,
+          "full": 1,
+          "in_data": 147,
+          "in_valid": 1,
+          "out_ready": 1,
+          "reset": 0,
+          "saved": 131
+        }
+      },
+      {
+        "mode": 2,
+        "fault": 2,
+        "proved": false,
+        "statement": "model found: FAIL!",
+        "example": {
+          "clk": 0,
+          "flush": 0,
+          "full": 1,
+          "in_data": 87,
+          "in_valid": 1,
+          "out_ready": 0,
+          "reset": 0,
+          "saved": 12
+        }
+      },
+      {
+        "mode": 2,
+        "fault": 3,
+        "proved": false,
+        "statement": "model found: FAIL!",
+        "example": {
+          "clk": 0,
+          "flush": 1,
+          "full": 1,
+          "in_data": 146,
+          "in_valid": 0,
+          "out_ready": 1,
+          "reset": 0,
+          "saved": 128
+        }
+      }
+    ]
+  }
+}

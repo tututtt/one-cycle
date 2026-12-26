@@ -1,0 +1,1 @@
+The one-word buffer is full. If the sink takes the stored byte, the source shall be allowed to write its successor on that clock.

@@ -1,0 +1,61 @@
+{
+  "direct": {
+    "n": 72,
+    "exact": 16,
+    "reviews": 58,
+    "correct_holds": 9,
+    "decided": 14,
+    "errors": [
+      "N02",
+      "N06",
+      "N07",
+      "N59",
+      "N61",
+      "N66",
+      "N69"
+    ],
+    "good_pairs": 1,
+    "pairs": 30,
+    "median_ms": 155.0,
+    "p95_ms": 172
+  },
+  "review": {
+    "n": 72,
+    "exact": 43,
+    "reviews": 34,
+    "correct_holds": 12,
+    "decided": 38,
+    "errors": [
+      "N18",
+      "N19",
+      "N29",
+      "N33",
+      "N53",
+      "N65",
+      "N68"
+    ],
+    "good_pairs": 7,
+    "pairs": 30,
+    "median_ms": 1236.5,
+    "p95_ms": 1666
+  },
+  "pilot": {
+    "n": 72,
+    "exact": 36,
+    "reviews": 42,
+    "correct_holds": 12,
+    "decided": 30,
+    "errors": [
+      "N06",
+      "N18",
+      "N26",
+      "N47",
+      "N59",
+      "N61"
+    ],
+    "good_pairs": 6,
+    "pairs": 30,
+    "median_ms": 591.5,
+    "p95_ms": 1375
+  }
+}
