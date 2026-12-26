@@ -31,7 +31,7 @@ const priv=fs.mkdtempSync(path.join(os.tmpdir(),'onecycle-'))
 const runtime=new LlamaRuntime({directory:path.join(spark,'resources/local-model/runtime',target),root:priv,pin})
 import {choose,request,decode} from './route.mjs'
 const prompts=JSON.parse(fs.readFileSync('data/readings.json'))
-const options={temperature:0,seed:42,max_tokens:4,stream:false,cache_prompt:true,reasoning_effort:'none',chat_template_kwargs:{enable_thinking:false}}
+const options={temperature:0,seed:42,max_tokens:24,stream:false,cache_prompt:true,reasoning_effort:'none',chat_template_kwargs:{enable_thinking:false}}
 const facts={modelId,revision,sha256:actual,filename:path.basename(weights),harness:sdk,runtime:pin.targets[target].commit||pin.commit,backend:'SparkACEHarness LlamaRuntime',platform:[os.platform(),os.release(),os.arch()],cpu:os.cpus()[0].model,ramGiB:Math.round(os.totalmem()/2**30),node:process.version,opts,options,notes_sha256:await shaFile(input),readings_sha256:await shaFile('data/readings.json'),runner_sha256:await shaFile('reader.mjs'),route_sha256:await shaFile('route.mjs')}
 const started=performance.now()
 const save=(name,v)=>fs.writeFileSync(path.join(folder,name),JSON.stringify(v,null,2)+'\n')

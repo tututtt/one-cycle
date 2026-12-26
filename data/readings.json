@@ -100,89 +100,68 @@
     }
   },
   {
-    "id": "story",
-    "flip": false,
-    "prompt": "根据最新要求回答判断题，Y 表示是，N 表示否，U 表示信息不足。只看最终要求。",
-    "qs": {
-      "empty": "首个字到达空槽的当拍，输出对下游是否有效？",
-      "full": "已满，在下游取走旧字的同一拍可否接收新的输入？",
-      "clear": "下游已就绪，清空当拍，原来的那个字还能成功交给下游吗？",
-      "other": "有明确结论吗？"
-    },
-    "examples": {
+    "id": "verb",
+    "prompt": "规格说：“{text}”\n选择最符合该规格的核心动作（{a} 或 {b}），只需回答一个词。",
+    "bank": {
       "empty": [
-        [
-          "首字到达就送出。",
-          "Y"
-        ],
-        [
-          "写入之后下一周期才能看见。",
-          "N"
-        ],
-        [
-          "空槽延迟待定。",
-          "U"
-        ],
-        [
-          "The first byte needs a clock to pass through.",
-          "N"
-        ],
-        [
-          "Let an initial sample through on arrival.",
-          "Y"
-        ]
+        "直通",
+        "延迟"
       ],
       "full": [
-        [
-          "原数据走的同时允许装下一份。",
-          "Y"
-        ],
-        [
-          "读走本项时不给上游就绪信号。",
-          "N"
-        ],
-        [
-          "满槽优先级待定。",
-          "U"
-        ],
-        [
-          "While full, reads get a turn of their own.",
-          "N"
-        ],
-        [
-          "Let a full queue be refilled on the outgoing handshake.",
-          "Y"
-        ]
+        "写入",
+        "等待"
       ],
       "clear": [
-        [
-          "允许清空那拍的读。",
-          "Y"
-        ],
-        [
-          "旧字直接冲掉。",
-          "N"
-        ],
-        [
-          "先读还是先清？",
-          "U"
-        ],
-        [
-          "Cancel a coincident read on flush.",
-          "N"
-        ],
-        [
-          "One last output is allowed with clear.",
-          "Y"
-        ],
-        [
-          "If both happen at once, the queued data is still delivered.",
-          "Y"
-        ],
-        [
-          "Clear the slot before the receiver can read anything.",
-          "N"
-        ]
+        "交付",
+        "丢弃"
+      ],
+      "other": [
+        "未定",
+        "未知"
+      ]
+    }
+  },
+  {
+    "id": "timing",
+    "prompt": "以下是数字电路要求：\n{text}\n根据最终要求，我们应该怎样做？只需选择对应的短语：{b}，或者{a}。",
+    "bank": {
+      "empty": [
+        "本拍立即有效",
+        "到下一拍才有效"
+      ],
+      "full": [
+        "本拍写入新字",
+        "下拍再写新字"
+      ],
+      "clear": [
+        "先交付最后一项",
+        "丢弃最后一项"
+      ],
+      "other": [
+        "未定",
+        "未知"
+      ]
+    }
+  },
+  {
+    "id": "english",
+    "prompt": "Material: {text}\nAccording to the active rule, should we {a} or {b}? Reply only with one of these two phrases.",
+    "bank": {
+      "empty": [
+        "show the first word immediately",
+        "delay the first word until the next cycle"
+      ],
+      "full": [
+        "accept the replacement on this edge",
+        "postpone writing the new word"
+      ],
+      "clear": [
+        "deliver the final word to the reader",
+        "cancel the final read and discard the word"
+      ],
+      "other": [
+        "pending",
+        "unclear"
       ]
     }
   }
