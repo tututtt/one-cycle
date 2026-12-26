@@ -29,7 +29,9 @@ export function decode(reading,note,raw){
 }
 export function caution(s){
  if(choose(s)!=='clear' && /empty|空槽|空时/i.test(s) && /full|满/i.test(s))return true
- return /[?？]|unresolved|unspecified|either|undecided|not specified|decide\b|under discussion|must (?:also )?hide.*immediately|immediately and must|must accept and must refuse|待定|未定|都可以|留到|未决定|未知|尚无|尚未|未说明|没说|同时要求|必须有效.{0,8}必须无效/i.test(s)
+ const uncertain=/[?？]|undecided|pending approval|not (specified|decided)|unknown|unresolved|either|under (review|discussion)|to be (decided|confirmed)|will decide|待定|未定|尚无|未决定|留到|都可以|尚未|未说明|没说/i
+ const conflict=/\b(?:must|shall)\b[^.]{0,100}\b(?:and|but)\s+(?:must|shall)\b|同时要求.{1,70}又|(?:必须|应当).{1,60}(?:也|又)(?:必须|应当)/i
+ return uncertain.test(s)||conflict.test(s)
 }
 // A literal level is a veto, never a replacement for Spark's decision.
 export function veto(note,candidate){

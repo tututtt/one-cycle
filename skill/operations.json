@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "script": "review.py",
+  "operations": {
+    "review": {
+      "description": "Validate observations and join one proposed contract with its two physically executed witnesses.",
+      "function": "review",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "packet.json"
+          },
+          "csv": {
+            "type": "string",
+            "const": "checks.csv"
+          },
+          "decisions": {
+            "type": "string",
+            "const": "decisions.json"
+          },
+          "replace": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "csv",
+          "decisions"
+        ]
+      },
+      "reads": [
+        "source"
+      ],
+      "writes": [
+        "csv",
+        "decisions"
+      ],
+      "args": [
+        {
+          "parameter": "source",
+          "read": "json"
+        },
+        {
+          "parameter": "csv"
+        },
+        {
+          "parameter": "decisions"
+        }
+      ],
+      "summary_fields": [
+        "count",
+        "held",
+        "compared"
+      ]
+    }
+  }
+}

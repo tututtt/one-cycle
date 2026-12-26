@@ -1,0 +1,194 @@
+[
+  {
+    "id": "H01",
+    "note": "When full and popping, acknowledge the pending push."
+  },
+  {
+    "id": "H02",
+    "note": "The FIFO is empty at launch. The receiver samples the new octet one edge after the sender offers it."
+  },
+  {
+    "id": "H03",
+    "note": "Full at T. The sink consumes the resident byte at T. A source already offering its next byte must see ready at T."
+  },
+  {
+    "id": "H04",
+    "note": "队列初始为空。发送端交付的时刻，接收端已经可以看见这个字。"
+  },
+  {
+    "id": "H05",
+    "note": "空时走旁路，满时须插入一个气泡。"
+  },
+  {
+    "id": "H06",
+    "note": "Occupied mailbox. Reading 0x31 and depositing 0x62 on one clock is forbidden."
+  },
+  {
+    "id": "H07",
+    "note": "Occupied mailbox. Reading 0x31 and depositing 0x62 on one clock is required."
+  },
+  {
+    "id": "H08",
+    "note": "Read and flush are sampled together. Score zero bytes received."
+  },
+  {
+    "id": "H09",
+    "note": "满状态同时收到推入和弹出请求。出队生效，入队不生效。"
+  },
+  {
+    "id": "H10",
+    "note": "The empty-stage latency is not specified."
+  },
+  {
+    "id": "H11",
+    "note": "The FIFO is empty at launch. The receiver samples the new octet at the very edge the sender offers it."
+  },
+  {
+    "id": "H12",
+    "note": "For an empty slot, defer delivery of the incoming byte by one cycle."
+  },
+  {
+    "id": "H13",
+    "note": "冲刷与读取同拍，接收计数器保持不变。"
+  },
+  {
+    "id": "H14",
+    "note": "Full at T. The sink consumes the resident byte at T. A source already offering its next byte must see ready only at T+1."
+  },
+  {
+    "id": "H15",
+    "note": "flush 和下游 ready 同时有效，撤销最后这次传输。"
+  },
+  {
+    "id": "H16",
+    "note": "At the edge with flush asserted and reader ready, suppress the pending output."
+  },
+  {
+    "id": "H17",
+    "note": "Clear arrives while the consumer is taking the stored byte. The reader loses the tie."
+  },
+  {
+    "id": "H18",
+    "note": "已满情况下，消费者拉走 X 的沿必须拒绝 Y。"
+  },
+  {
+    "id": "H19",
+    "note": "已满情况下，消费者拉走 X 的沿必须接纳 Y。"
+  },
+  {
+    "id": "H20",
+    "note": "没有积压，空槽首包本周期出现在接口上。"
+  },
+  {
+    "id": "H21",
+    "note": "满槽读走 31 的时候，写 62 不必再等一个周期。"
+  },
+  {
+    "id": "H22",
+    "note": "队列初始为空。发送端交付的时刻，接收端还不能看见这个字。"
+  },
+  {
+    "id": "H23",
+    "note": "When full and popping, withhold acknowledgement of the pending push."
+  },
+  {
+    "id": "H24",
+    "note": "清空与读的优先级待定。"
+  },
+  {
+    "id": "H25",
+    "note": "满状态同时收到推入和弹出请求。出队生效，入队也生效。"
+  },
+  {
+    "id": "H26",
+    "note": "冲刷与读取同拍，接收计数器加一。"
+  },
+  {
+    "id": "H27",
+    "note": "读端同意接收的沿恰好有清空，旧项仍须出队给读端。"
+  },
+  {
+    "id": "H28",
+    "note": "Is bypass legal when empty?"
+  },
+  {
+    "id": "H29",
+    "note": "满时读写策略尚未批准。"
+  },
+  {
+    "id": "H30",
+    "note": "A full slot must accept and must refuse the same replacement."
+  },
+  {
+    "id": "H31",
+    "note": "首字是否可以直接通过空槽？"
+  },
+  {
+    "id": "H32",
+    "note": "Empty buffer latency in clocks must be one."
+  },
+  {
+    "id": "H33",
+    "note": "Read and flush are sampled together. Score one final byte received."
+  },
+  {
+    "id": "H34",
+    "note": "Clear arrives while the consumer is taking the stored byte. The reader wins the tie."
+  },
+  {
+    "id": "H35",
+    "note": "We will decide full-slot handling on Friday."
+  },
+  {
+    "id": "H36",
+    "note": "flush 和下游 ready 同时有效，完成最后这次传输。"
+  },
+  {
+    "id": "H37",
+    "note": "For an empty slot, do not defer delivery of the incoming byte."
+  },
+  {
+    "id": "H38",
+    "note": "Data bytes are unsigned."
+  },
+  {
+    "id": "H39",
+    "note": "Empty buffer latency in clocks must be zero."
+  },
+  {
+    "id": "H40",
+    "note": "Flush versus read priority is still under discussion."
+  },
+  {
+    "id": "H41",
+    "note": "没有积压，空槽首包下周期才出现在接口上。"
+  },
+  {
+    "id": "H42",
+    "note": "满槽读走 31 的时候，写 62 还得再等一个周期。"
+  },
+  {
+    "id": "H43",
+    "note": "读端同意接收的沿恰好有清空，旧项不许出队给读端。"
+  },
+  {
+    "id": "H44",
+    "note": "At the edge with flush asserted and reader ready, honor the pending output."
+  },
+  {
+    "id": "H45",
+    "note": "首字进入空流水级，输入、输出两次握手之间相隔零拍。"
+  },
+  {
+    "id": "H46",
+    "note": "时钟频率为 50 MHz。"
+  },
+  {
+    "id": "H47",
+    "note": "首字进入空流水级，输入、输出两次握手之间相隔一拍。"
+  },
+  {
+    "id": "H48",
+    "note": "满槽出队的同时写操作必须有效，也必须无效。"
+  }
+]
