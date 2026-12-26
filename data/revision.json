@@ -1,0 +1,242 @@
+[
+  {
+    "id": "R01",
+    "note": "Flush arrives with a pending transfer and an accepting reader. Invalidate the byte before it can leave."
+  },
+  {
+    "id": "R02",
+    "note": "单级缓冲已满，读写请求撞在一起，写端此时能收到确认。"
+  },
+  {
+    "id": "R03",
+    "note": "The depth of the buffer is one byte."
+  },
+  {
+    "id": "R04",
+    "note": "Yesterday we proposed stalling the writer on a full-slot read. Final decision: accept both transfers."
+  },
+  {
+    "id": "R05",
+    "note": "空槽首字立即送出，满槽允许一进一出。"
+  },
+  {
+    "id": "R06",
+    "note": "Yesterday we proposed taking both transfers on a full-slot read. Final decision: stall the writer."
+  },
+  {
+    "id": "R07",
+    "note": "An empty stage sees a valid byte at T. Output handshake belongs in the T+1 column of the scoreboard."
+  },
+  {
+    "id": "R08",
+    "note": "缓存占用中，读端接走原数据。本周期写入的下一个字也生效。"
+  },
+  {
+    "id": "R09",
+    "note": "空槽且两端都准备好，第一笔输入仍需要过一级寄存器，随后交付。"
+  },
+  {
+    "id": "R10",
+    "note": "空槽且两端都准备好，第一笔输入不需要过一级寄存器，直接交付。"
+  },
+  {
+    "id": "R11",
+    "note": "满槽在第 12 拍释放。发送器这次应在第 12 拍同步完成交接。"
+  },
+  {
+    "id": "R12",
+    "note": "During the collision between a read and clear, log no successful delivery."
+  },
+  {
+    "id": "R13",
+    "note": "The slot is occupied. When the consumer takes the payload, the producer must treat the next byte as sent."
+  },
+  {
+    "id": "R14",
+    "note": "最初满时读写可以重叠。评审通过的版本要求先读完，下一拍才允许写。"
+  },
+  {
+    "id": "R15",
+    "note": "当前没有待发数据。首字到来，出口有效标志跟着当拍拉高。"
+  },
+  {
+    "id": "R16",
+    "note": "For the first transfer after idle the agreed latency is 1 cycle."
+  },
+  {
+    "id": "R17",
+    "note": "最初满时只许读。评审通过的版本要求读出时也能写新的字节。"
+  },
+  {
+    "id": "R18",
+    "note": "接收端正好就绪，flush 也在这时到达。最后这个字节应当扔掉。"
+  },
+  {
+    "id": "R19",
+    "note": "When empty, the output valid signal must follow a new valid input without a clock boundary."
+  },
+  {
+    "id": "R20",
+    "note": "空缓存收到字节的时刻为 t，出口第一次传输的时刻为 t。"
+  },
+  {
+    "id": "R21",
+    "note": "For the first transfer after idle the agreed latency is 0 cycles."
+  },
+  {
+    "id": "R22",
+    "note": "请记录验证用例所花的时间。"
+  },
+  {
+    "id": "R23",
+    "note": "本版本只修改调试端口名字。"
+  },
+  {
+    "id": "R24",
+    "note": "When full, the next write must succeed and must fail on the pop edge."
+  },
+  {
+    "id": "R25",
+    "note": "冲刷时读到旧数据的规则未说明。"
+  },
+  {
+    "id": "R26",
+    "note": "Flush arrives with a pending transfer and an accepting reader. Deliver the byte before invalidating the slot."
+  },
+  {
+    "id": "R27",
+    "note": "空缓存收到字节的时刻为 t，出口第一次传输的时刻为 t+1。"
+  },
+  {
+    "id": "R28",
+    "note": "空着的缓存收到 8'h65，下游要过一个时钟周期才能拿到它。"
+  },
+  {
+    "id": "R29",
+    "note": "Empty at the start of the cycle. The downstream monitor should see the incoming 0x6D before we clock it in."
+  },
+  {
+    "id": "R30",
+    "note": "We used to honor the last read on flush. Discard it under the revised rule."
+  },
+  {
+    "id": "R31",
+    "note": "Full and read coincide. Our contract still needs a decision on accepting a write."
+  },
+  {
+    "id": "R32",
+    "note": "We used to discard the last read on flush. Honor it under the revised rule."
+  },
+  {
+    "id": "R33",
+    "note": "A successful pop from full must also give credit for the offered input."
+  },
+  {
+    "id": "R34",
+    "note": "Full FIFO at edge 32, read enabled, new byte present. Sample in_ready low at 32."
+  },
+  {
+    "id": "R35",
+    "note": "冲刷和取数落在同一条上升沿，禁止接收方拿走数据。"
+  },
+  {
+    "id": "R36",
+    "note": "A successful pop from full must leave the offered input unacknowledged."
+  },
+  {
+    "id": "R37",
+    "note": "单级缓冲已满，读写请求撞在一起，写端此时收不到确认。"
+  },
+  {
+    "id": "R38",
+    "note": "当前没有待发数据。首字到来，出口有效标志等一拍再拉高。"
+  },
+  {
+    "id": "R39",
+    "note": "Both clear and downstream ready are sampled. Drive out_valid low for that edge with the stored byte."
+  },
+  {
+    "id": "R40",
+    "note": "Both clear and downstream ready are sampled. Drive out_valid high for that edge with the stored byte."
+  },
+  {
+    "id": "R41",
+    "note": "An empty stage sees a valid byte at T. Output handshake belongs in the T column of the scoreboard."
+  },
+  {
+    "id": "R42",
+    "note": "The clear policy is pending approval."
+  },
+  {
+    "id": "R43",
+    "note": "缓存占用中，读端接走原数据。本周期写入的下一个字不生效。"
+  },
+  {
+    "id": "R44",
+    "note": "Empty at the start of the cycle. The downstream monitor should see the incoming 0x6D only after we clock it in."
+  },
+  {
+    "id": "R45",
+    "note": "旧提案要求先读再清空。现在确定以清空优先，撤回待传项。"
+  },
+  {
+    "id": "R46",
+    "note": "The output clock period is ten nanoseconds."
+  },
+  {
+    "id": "R47",
+    "note": "Does an empty pipeline have a combinational path?"
+  },
+  {
+    "id": "R48",
+    "note": "满时读写先后次序交给硬件负责人裁定。"
+  },
+  {
+    "id": "R49",
+    "note": "冲刷和取数落在同一条上升沿，允许接收方拿走数据。"
+  },
+  {
+    "id": "R50",
+    "note": "During the collision between a read and clear, log one successful delivery."
+  },
+  {
+    "id": "R51",
+    "note": "The slot is occupied. When the consumer takes the payload, the producer must keep presenting the next byte."
+  },
+  {
+    "id": "R52",
+    "note": "本拍清空，接收者已拉高 ready，已有数据的输出握手仍作数。"
+  },
+  {
+    "id": "R53",
+    "note": "空着的缓存收到 8'h65，下游在这一拍就得拿到它。"
+  },
+  {
+    "id": "R54",
+    "note": "接收端正好就绪，flush 也在这时到达。最后这个字节应当交付。"
+  },
+  {
+    "id": "R55",
+    "note": "首字要等几拍才可见？"
+  },
+  {
+    "id": "R56",
+    "note": "满槽在第 12 拍释放。发送器这次应等到第 13 拍才完成交接。"
+  },
+  {
+    "id": "R57",
+    "note": "本拍清空，接收者已拉高 ready，已有数据的输出握手不作数。"
+  },
+  {
+    "id": "R58",
+    "note": "旧提案要求清空优先。现在确定让原有内容传完再清空。"
+  },
+  {
+    "id": "R59",
+    "note": "Full FIFO at edge 32, read enabled, new byte present. Sample in_ready high at 32."
+  },
+  {
+    "id": "R60",
+    "note": "When empty, the output valid signal must not follow a new valid input until a clock boundary."
+  }
+]

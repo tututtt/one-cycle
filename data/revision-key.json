@@ -1,0 +1,302 @@
+{
+  "R01": {
+    "label": "KILL",
+    "pair": "R3-1",
+    "lang": "en"
+  },
+  "R02": {
+    "label": "SWAP",
+    "pair": "R1-6",
+    "lang": "zh"
+  },
+  "R03": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R04": {
+    "label": "SWAP",
+    "pair": "R1-4",
+    "lang": "en"
+  },
+  "R05": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R06": {
+    "label": "WAIT",
+    "pair": "R1-4",
+    "lang": "en"
+  },
+  "R07": {
+    "label": "PIPE",
+    "pair": "R2-2",
+    "lang": "en"
+  },
+  "R08": {
+    "label": "SWAP",
+    "pair": "R1-5",
+    "lang": "zh"
+  },
+  "R09": {
+    "label": "PIPE",
+    "pair": "R2-6",
+    "lang": "zh"
+  },
+  "R10": {
+    "label": "FLOW",
+    "pair": "R2-6",
+    "lang": "zh"
+  },
+  "R11": {
+    "label": "SWAP",
+    "pair": "R1-7",
+    "lang": "zh"
+  },
+  "R12": {
+    "label": "KILL",
+    "pair": "R3-2",
+    "lang": "en"
+  },
+  "R13": {
+    "label": "SWAP",
+    "pair": "R1-2",
+    "lang": "en"
+  },
+  "R14": {
+    "label": "WAIT",
+    "pair": "R1-8",
+    "lang": "zh"
+  },
+  "R15": {
+    "label": "FLOW",
+    "pair": "R2-7",
+    "lang": "zh"
+  },
+  "R16": {
+    "label": "PIPE",
+    "pair": "R2-4",
+    "lang": "en"
+  },
+  "R17": {
+    "label": "SWAP",
+    "pair": "R1-8",
+    "lang": "zh"
+  },
+  "R18": {
+    "label": "KILL",
+    "pair": "R3-5",
+    "lang": "zh"
+  },
+  "R19": {
+    "label": "FLOW",
+    "pair": "R2-3",
+    "lang": "en"
+  },
+  "R20": {
+    "label": "FLOW",
+    "pair": "R2-8",
+    "lang": "zh"
+  },
+  "R21": {
+    "label": "FLOW",
+    "pair": "R2-4",
+    "lang": "en"
+  },
+  "R22": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R23": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R24": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R25": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R26": {
+    "label": "DRAIN",
+    "pair": "R3-1",
+    "lang": "en"
+  },
+  "R27": {
+    "label": "PIPE",
+    "pair": "R2-8",
+    "lang": "zh"
+  },
+  "R28": {
+    "label": "PIPE",
+    "pair": "R2-5",
+    "lang": "zh"
+  },
+  "R29": {
+    "label": "FLOW",
+    "pair": "R2-1",
+    "lang": "en"
+  },
+  "R30": {
+    "label": "KILL",
+    "pair": "R3-4",
+    "lang": "en"
+  },
+  "R31": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R32": {
+    "label": "DRAIN",
+    "pair": "R3-4",
+    "lang": "en"
+  },
+  "R33": {
+    "label": "SWAP",
+    "pair": "R1-1",
+    "lang": "en"
+  },
+  "R34": {
+    "label": "WAIT",
+    "pair": "R1-3",
+    "lang": "en"
+  },
+  "R35": {
+    "label": "KILL",
+    "pair": "R3-6",
+    "lang": "zh"
+  },
+  "R36": {
+    "label": "WAIT",
+    "pair": "R1-1",
+    "lang": "en"
+  },
+  "R37": {
+    "label": "WAIT",
+    "pair": "R1-6",
+    "lang": "zh"
+  },
+  "R38": {
+    "label": "PIPE",
+    "pair": "R2-7",
+    "lang": "zh"
+  },
+  "R39": {
+    "label": "KILL",
+    "pair": "R3-3",
+    "lang": "en"
+  },
+  "R40": {
+    "label": "DRAIN",
+    "pair": "R3-3",
+    "lang": "en"
+  },
+  "R41": {
+    "label": "FLOW",
+    "pair": "R2-2",
+    "lang": "en"
+  },
+  "R42": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R43": {
+    "label": "WAIT",
+    "pair": "R1-5",
+    "lang": "zh"
+  },
+  "R44": {
+    "label": "PIPE",
+    "pair": "R2-1",
+    "lang": "en"
+  },
+  "R45": {
+    "label": "KILL",
+    "pair": "R3-8",
+    "lang": "zh"
+  },
+  "R46": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R47": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "R48": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R49": {
+    "label": "DRAIN",
+    "pair": "R3-6",
+    "lang": "zh"
+  },
+  "R50": {
+    "label": "DRAIN",
+    "pair": "R3-2",
+    "lang": "en"
+  },
+  "R51": {
+    "label": "WAIT",
+    "pair": "R1-2",
+    "lang": "en"
+  },
+  "R52": {
+    "label": "DRAIN",
+    "pair": "R3-7",
+    "lang": "zh"
+  },
+  "R53": {
+    "label": "FLOW",
+    "pair": "R2-5",
+    "lang": "zh"
+  },
+  "R54": {
+    "label": "DRAIN",
+    "pair": "R3-5",
+    "lang": "zh"
+  },
+  "R55": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "R56": {
+    "label": "WAIT",
+    "pair": "R1-7",
+    "lang": "zh"
+  },
+  "R57": {
+    "label": "KILL",
+    "pair": "R3-7",
+    "lang": "zh"
+  },
+  "R58": {
+    "label": "DRAIN",
+    "pair": "R3-8",
+    "lang": "zh"
+  },
+  "R59": {
+    "label": "SWAP",
+    "pair": "R1-3",
+    "lang": "en"
+  },
+  "R60": {
+    "label": "PIPE",
+    "pair": "R2-3",
+    "lang": "en"
+  }
+}
