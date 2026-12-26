@@ -80,6 +80,33 @@ python verify.py
 
 The handoff uses the original Harness Python executor through StructuredSkillExecutor. It validates each prompt digest, restricts file authorization to the prepared packet and two outputs, calls the custom skill, injects a bad sample into a copy and restores the original. Only Python jsonschema is needed for this skill. No package manager runs during inference. The receipt stores filenames instead of local absolute paths. For an exact replay of the already recorded replies, skip the two reader commands and use the matching committed evidence. A fresh run may differ in latency and individual votes.
 
+## Repeat the order test
+
+Use the environment above. To test a new note, run `python own.py test/new-note.txt --check-order`. It shows the two proposals separately and asks for the intended rule. The example option `--confirm SWAP` is only for a scripted run. The original reader remains available.
+
+To verify the recorded comparison without re-running inference, start with the committed data. Run the following commands from the project root.
+
+```sh
+node fit.mjs
+node order-check.mjs fresh order/additional data/fresh.json
+node order-check.mjs order/base order/test data/revision.json
+python order_report.py
+python build.py
+python verify.py
+```
+
+To repeat the inference first, run the two original batches above followed by the commands below, then run the fit and verification commands. Preserve the published checkout for comparison. The local model only receives note text and the alternatives, never the labels. The scoring scripts read the keys separately. A missing second token probability triggers review.
+
+```sh
+node compare.mjs data/notes.json order/original
+node compare.mjs data/fresh.json order/additional
+node reader.mjs data/revision.json order/base
+node handoff.mjs data/revision.json order/base
+node compare.mjs data/revision.json order/test
+```
+
+The pair runner uses the same pinned local model, CPU and deterministic settings but limits output to one A/B token and records its top 20 log probabilities for selection. Only the A/B scores are retained. The additional operation runs after the five-reading Harness handoff and checks its output digest. `order/PROTOCOL.md` gives the feature and training rules. The total times sum local request times. Extra process startup, file checks and simulation are excluded. The original video shows the initial workflow.
+
 ### Provenance
 
 - [Official model](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81) with SHA-256 `7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7`.

@@ -4,6 +4,8 @@
 
 [Open the live viewer](https://tututtt.github.io/one-cycle/) · [Offline HTML](https://github.com/tututtt/one-cycle/raw/refs/heads/main/index.html) · [Captioned walkthrough, 2 min 13 s](https://tututtt.github.io/one-cycle/guide/walkthrough.mp4) · [中文说明](README.zh.md) · [Run instructions](RUN.md)
 
+**[Try the order test](https://tututtt.github.io/one-cycle/#order).** What happens if an option moves from A to B? On 60 new notes, the original reader matched 34 references and the optional calibrated reader matched 45. Both made four concrete mistakes. Open *Regressions* to see what got worse.
+
 ![A stored word exits while the replacement waits.](guide/01-edge.png)
 
 ## Review one requirement
@@ -39,6 +41,23 @@ The viewer is self-contained. It replays measurements, shows pre-edge values and
 On the additional set, the checked approach made **18 correct proposals, 3 wrong proposals and 27 deferrals**. Of the deferrals, 12 were appropriate and 15 missed a decidable requirement. Getting both sides of a wording change right remains difficult. A waveform can verify what the circuit did. It cannot decide what the author meant.
 
 These are synthetic, author-labeled English and Chinese examples. The original 72 informed revisions. The additional 48 share the same domain and were frozen with the revised policy before their scored run. No independent human validation or field accuracy is claimed. The same 1.7B model supplies all readings. Latencies sum per-request wall times on CPU, excluding model loading, simulation and delivery. [Original scores](evidence/metrics.json) · [Additional scores](fresh/metrics.json) · [Protocol](ROUND2.md)
+
+## Does the position of the answer matter?
+
+![Changing the order of A and B keeps the wording fixed](guide/09-order.png)
+
+The unmodified model changed its semantic answer in **26 of 112** English or Chinese order swaps. In the viewer, selecting A twice corresponds to picking opposite actions. A robust reader would switch letters and keep the action.
+
+The optional `--check-order` mode reverses the choices, aligns the two log-probability gaps by meaning and combines them with the first five readings. Three small ridge fits use only the 60 single-rule examples from the original 72. The 48 additional examples informed feature selection. They are development data for this experiment. On these, H18 changes to WAIT, H26 to DRAIN and H27 to ASK. All original errors remain in the record.
+
+The [policy and coefficients](https://github.com/tututtt/one-cycle/tree/b2c84ee68db62ad7b4f3219d36a1baba3ed49de0/order) were fixed before authoring [60 new notes](data/revision.json). The score cutoff and weights stayed fixed. Both workflows saw identical notes and initial replies. Counts include appropriate deferrals.
+
+| New 60 | Exact | Proposals | Wrong proposals | Correct holds / all holds | Both sides of pair correct | Median requests per note |
+|---|---:|---:|---:|---:|---:|---:|
+| Original five prompts | 34 | 27 | 4 | 11/33 | 4/24 | 1,346 ms |
+| With order check | 45 | 39 | 4 | 10/21 | 13/24 | 2,438.5 ms |
+
+Fifteen decisions improved and four regressed. The new reader made two polarity errors (R02, R29) and guessed on two unresolved cases (R31, R48). Never accept a test for an unresolved design choice without asking the designer. The option check adds up to four local inference calls. It cannot replace review. [Paired outputs](order/test/views.json) · [Measurements](order/report.json) · [Reproduction](RUN.md#repeat-the-order-test)
 
 ## External hardware check
 

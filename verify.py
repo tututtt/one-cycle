@@ -70,6 +70,9 @@ def check():
         for pattern,trace in item['traces'].items():
             need(len(trace)==item['cycles'][int(pattern)],'length of burst')
             need([v[6] for v in trace if v[3] and v[4]]==list(range(0xA1,0xA9)),'byte sequence')
+    from order_report import render
+    need(render()==read('order/report.json'),'order results changed')
+    print('Checked the order experiment against its receipts, paired scores and grading keys.')
     need(assemble()==(ROOT/'index.html').read_text(encoding='utf8'),'viewer stale')
     print('Traffic records and offline viewer agree. Run lab.py and integration/run.py to repeat the hardware checks.')
 if __name__=='__main__':

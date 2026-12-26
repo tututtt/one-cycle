@@ -12,6 +12,15 @@ function handle(e){
  const b=e.target.closest('[data-action]')
  if(!b)return
  const {action,id}=b.dataset
+ if(action==='ordGroup'){ordGroup=id;ordFilter='all';ordId=id==='additional'?'H18':null}
+ if(action==='ordFilter'){ordFilter=id;ordId=null}
+ if(action==='ordRow'){
+   const scroll=document.querySelector('.ordTable').scrollTop
+   ordId=id;nav()
+   document.querySelector('.ordTable').scrollTop=scroll
+   if(!e.detail)document.querySelector('.entryLine.picked')?.focus({preventScroll:true})
+   return
+ }
  if(action==='trace')traceId=id
  if(action==='openNote'){
    if(id==='H18'){cohort='fresh';filter='wrong';manual='';chosen=id;location.hash='audit'}

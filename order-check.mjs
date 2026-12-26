@@ -65,7 +65,7 @@ export function apply(base,dir,notes){
    if(out.choice!=='ASK')check(checkPin?.pin,'no measured test')
    return {id:row.id,scope:row.scope,base:row.choice,...out,ms:row.ms+obs.views.reduce((s,v)=>s+v.ms,0),x,check:checkPin}
  })
- fs.writeFileSync(path.join(root,dir,'suggestions.json'),JSON.stringify(rows,null,2)+'\n')
+ fs.writeFileSync(path.resolve(root,dir,'suggestions.json'),JSON.stringify(rows,null,2)+'\n')
  return rows
 }
 if (path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

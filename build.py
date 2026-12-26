@@ -12,7 +12,22 @@ def assemble():
         obj[d].update(rows=read(d+'/decisions.json'),csv=txt(d+'/checks.csv'))
     for d in ('fresh','evidence'):
         obj[d]['trace']=[x for x in read(d+'/trace.json') if x['id'] in ('N45','N55','H18')]
-    js='\n'.join(txt(f'guide/{p}.js') for p in ('bench','trials','audit','inspect','record','index'))
+    obj['order']={}
+    scores=read('order/report.json')
+    for group,base,key in [('additional','fresh','fresh'),('test','order/base','revision')]:
+        path='order/'+group
+        names={r['id']:r['note'] for r in read(base+'/decisions.json')}
+        labels=read('data/'+key+'-key.json')
+        raw={r['id']:r['views'] for r in read(path+'/views.json')}
+        proposed=read(path+'/suggestions.json')
+        items=[]
+        for row in proposed:
+            i=row['id']
+            items.append(dict(id=i,note=names[i],scope=row['scope'],gold=labels[i]['label'],
+                              raw=[v['raw'] for v in raw[i]],score=row['score'],why=row['why'],
+                              before=row['base'],after=row['choice'],ms=row['ms']))
+        obj['order'][group]={'items':items,'summary':scores[group]}
+    js='\n'.join(txt(f'guide/{p}.js') for p in ('bench','trials','audit','inspect','record','order','index'))
     encoded=json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     return txt('guide/layout.html').replace('/*STYLE*/',txt('guide/layout.css')).replace('/*DATA*/',encoded).replace('/*JS*/',js)
 if __name__=='__main__':

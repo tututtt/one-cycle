@@ -1,0 +1,119 @@
+{
+  "additional": {
+    "direct": {
+      "n": 48,
+      "exact": 18,
+      "reviews": 31,
+      "correct_holds": 9,
+      "decided": 17,
+      "errors": [
+        "H22",
+        "H30",
+        "H31",
+        "H32",
+        "H38",
+        "H41",
+        "H44",
+        "H47"
+      ],
+      "good_pairs": 2,
+      "pairs": 18,
+      "median_ms": 149.5,
+      "p95_ms": 170
+    },
+    "before": {
+      "n": 48,
+      "exact": 30,
+      "reviews": 27,
+      "correct_holds": 12,
+      "decided": 21,
+      "errors": [
+        "H18",
+        "H26",
+        "H27"
+      ],
+      "good_pairs": 4,
+      "pairs": 18,
+      "median_ms": 1198.5,
+      "p95_ms": 1600
+    },
+    "after": {
+      "n": 48,
+      "exact": 38,
+      "reviews": 22,
+      "correct_holds": 12,
+      "decided": 26,
+      "errors": [],
+      "good_pairs": 8,
+      "pairs": 18,
+      "median_ms": 2184.0,
+      "p95_ms": 2555
+    },
+    "language_pairs": 92,
+    "meaning_switched": 23,
+    "improved": 10,
+    "regressed": 2
+  },
+  "test": {
+    "direct": {
+      "n": 60,
+      "exact": 16,
+      "reviews": 44,
+      "correct_holds": 9,
+      "decided": 16,
+      "errors": [
+        "R05",
+        "R09",
+        "R24",
+        "R38",
+        "R39",
+        "R40",
+        "R50",
+        "R51",
+        "R55"
+      ],
+      "good_pairs": 0,
+      "pairs": 24,
+      "median_ms": 161.0,
+      "p95_ms": 185
+    },
+    "before": {
+      "n": 60,
+      "exact": 34,
+      "reviews": 33,
+      "correct_holds": 11,
+      "decided": 27,
+      "errors": [
+        "R32",
+        "R48",
+        "R51",
+        "R52"
+      ],
+      "good_pairs": 4,
+      "pairs": 24,
+      "median_ms": 1346.0,
+      "p95_ms": 1735
+    },
+    "after": {
+      "n": 60,
+      "exact": 45,
+      "reviews": 21,
+      "correct_holds": 10,
+      "decided": 39,
+      "errors": [
+        "R02",
+        "R29",
+        "R31",
+        "R48"
+      ],
+      "good_pairs": 13,
+      "pairs": 24,
+      "median_ms": 2438.5,
+      "p95_ms": 3105
+    },
+    "language_pairs": 112,
+    "meaning_switched": 26,
+    "improved": 15,
+    "regressed": 4
+  }
+}

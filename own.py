@@ -7,6 +7,7 @@ def main():
     p.add_argument("note",help="UTF-8 file containing a single requirement, 1–500 characters")
     p.add_argument("--confirm",choices=RULES,help="select this contract yourself after review")
     p.add_argument("--mode",type=int,choices=range(8),default=0)
+    p.add_argument("--check-order", action="store_true", help="also swap both languages' answer choices and compare calibrated suggestions")
     args=p.parse_args()
     note=Path(args.note).read_text(encoding="utf-8-sig").strip()
     if not 0<len(note)<=500:raise SystemExit('Expected a single note of 1–500 characters')
@@ -18,6 +19,14 @@ def main():
         subprocess.run(['node',program,str(file),str(folder)],env={**os.environ,'PYTHON':sys.executable},cwd=ROOT,check=True)
     result=json.loads((folder/'decisions.json').read_text(encoding='utf8'))[0]
     print('Local proposal:',result['choice'],'/',result['why'])
+    if args.check_order:
+        extra=folder/'order'
+        subprocess.run(['node','compare.mjs',str(file),str(extra)],cwd=ROOT,check=True)
+        subprocess.run(['node','order-check.mjs',str(folder),str(extra),str(file)],cwd=ROOT,check=True)
+        compare=json.loads((extra/'suggestions.json').read_text(encoding='utf8'))[0]
+        print('Order check:',compare['choice'],'/',compare['why'])
+        if result['choice']!=compare['choice']:
+            print('Readers disagree. Check the wording against both possible pin values.')
     print('Private local directory:',folder)
     print('Choose the intended rule yourself. FLOW/PIPE = immediate/delayed on empty.')
     print('SWAP/WAIT = accept/stall on pop while full. KILL/DRAIN = drop/deliver on flush.')

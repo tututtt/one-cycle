@@ -16,13 +16,14 @@ const translate={N45:'When full, read the old word and accept its replacement on
 function nav(){
  const items=[['bench',L('Waveforms','波形复核')],['traffic',L('Real RTL','开源实测')],['audit',L('Spark readings','模型判读')],['proof',L('Verification','验证记录')]]
  items.splice(1,0,['record',L('Local run','本地实测')])
+ items.splice(4,0,['order',L('Order test','换序实验')])
  const h=location.hash.slice(1),page=items.some(i=>i[0]===h)?h:'bench'
  $('nav').innerHTML=items.map(([k,t])=>'<a aria-current="'+(page===k)+'" href="#'+k+'">'+t+'</a>').join('')
  $('lang').textContent=zh?'EN':'中文'
  $('foot').textContent=L('Recorded local runs · No network required','本地实测记录 · 离线可用')
  document.documentElement.lang=zh?'zh-Hans':'en'
  document.body.className=zh?'chinese':''
- $('main').innerHTML=({bench,traffic,audit,proof,record})[page]()
+ $('main').innerHTML=({bench,traffic,audit,proof,record,order})[page]()
  if(page==='audit')fillResults()
  if(page==='proof'){$('main').insertAdjacentHTML('beforeend',importer());loaded=null;inspect()}
 }
