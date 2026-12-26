@@ -1,0 +1,10 @@
+[
+  {
+    "id": "trial",
+    "note": "On a full FIFO, taking one item makes room for a simultaneous new item."
+  },
+  {
+    "id": "trial2",
+    "note": "空槽时输入先打一拍，下个周期才允许读。"
+  }
+]

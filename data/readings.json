@@ -1,0 +1,189 @@
+[
+  {
+    "id": "direct",
+    "prompt": "Classify a requirement for a one-word ready/valid hardware buffer. Output just one letter. A: empty input can pass straight through in the current cycle. B: empty input must wait for the next cycle. C: a full buffer may accept a replacement on the edge the old word departs. D: a full buffer must refuse replacement until a later edge. E: simultaneous flush cancels the old output even if the consumer is ready. F: the consumer receives the old word on the flush edge before the clear. G: the note is ambiguous, conflicting, lacks a decision, or falls outside these six cases. Only the active requirement counts. Never invent a default.",
+    "map": {
+      "A": "FLOW",
+      "B": "PIPE",
+      "C": "SWAP",
+      "D": "WAIT",
+      "E": "KILL",
+      "F": "DRAIN",
+      "G": "ASK"
+    }
+  },
+  {
+    "id": "pins",
+    "flip": false,
+    "prompt": "Given this FIFO requirement, answer the question with Y for yes, N for no, or U if not specified. A historical requirement may have been superseded.",
+    "qs": {
+      "empty": "Can the first input pass straight through in its arrival cycle?",
+      "full": "Must the full slot accept the next word on the same edge as a successful read?",
+      "clear": "Does the recipient get the old word when a read coincides with clear?",
+      "other": "Is an output timing specified?"
+    },
+    "examples": {
+      "empty": [
+        [
+          "An arrival crosses the empty stage without storage.",
+          "Y"
+        ],
+        [
+          "The first data item appears one clock later.",
+          "N"
+        ],
+        [
+          "是否该加寄存器？",
+          "U"
+        ],
+        [
+          "空时写到寄存器，下拍输出。",
+          "N"
+        ],
+        [
+          "没有存量时可以直通。",
+          "Y"
+        ]
+      ],
+      "full": [
+        [
+          "At full occupancy, read and replace on one clock.",
+          "Y"
+        ],
+        [
+          "Stall the writer throughout the full cycle.",
+          "N"
+        ],
+        [
+          "吞吐率未定义。",
+          "U"
+        ],
+        [
+          "满时必须先读，下拍再写。",
+          "N"
+        ],
+        [
+          "满了也可以同拍接收替换数据。",
+          "Y"
+        ]
+      ],
+      "clear": [
+        [
+          "Read first, apply the flush after the pending transfer.",
+          "Y"
+        ],
+        [
+          "The flush suppresses all output.",
+          "N"
+        ],
+        [
+          "清空优先级如何？",
+          "U"
+        ],
+        [
+          "清除时原内容无效，读被阻断。",
+          "N"
+        ],
+        [
+          "清除前允许把旧数据送出去。",
+          "Y"
+        ],
+        [
+          "Remove the waiting item, no output on the clearing edge.",
+          "N"
+        ],
+        [
+          "The consumer can take the item on the edge that empties the stage.",
+          "Y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "story",
+    "flip": false,
+    "prompt": "根据最新要求回答判断题，Y 表示是，N 表示否，U 表示信息不足。只看最终要求。",
+    "qs": {
+      "empty": "首个字到达空槽的当拍，输出对下游是否有效？",
+      "full": "已满，在下游取走旧字的同一拍可否接收新的输入？",
+      "clear": "下游已就绪，清空当拍，原来的那个字还能成功交给下游吗？",
+      "other": "有明确结论吗？"
+    },
+    "examples": {
+      "empty": [
+        [
+          "首字到达就送出。",
+          "Y"
+        ],
+        [
+          "写入之后下一周期才能看见。",
+          "N"
+        ],
+        [
+          "空槽延迟待定。",
+          "U"
+        ],
+        [
+          "The first byte needs a clock to pass through.",
+          "N"
+        ],
+        [
+          "Let an initial sample through on arrival.",
+          "Y"
+        ]
+      ],
+      "full": [
+        [
+          "原数据走的同时允许装下一份。",
+          "Y"
+        ],
+        [
+          "读走本项时不给上游就绪信号。",
+          "N"
+        ],
+        [
+          "满槽优先级待定。",
+          "U"
+        ],
+        [
+          "While full, reads get a turn of their own.",
+          "N"
+        ],
+        [
+          "Let a full queue be refilled on the outgoing handshake.",
+          "Y"
+        ]
+      ],
+      "clear": [
+        [
+          "允许清空那拍的读。",
+          "Y"
+        ],
+        [
+          "旧字直接冲掉。",
+          "N"
+        ],
+        [
+          "先读还是先清？",
+          "U"
+        ],
+        [
+          "Cancel a coincident read on flush.",
+          "N"
+        ],
+        [
+          "One last output is allowed with clear.",
+          "Y"
+        ],
+        [
+          "If both happen at once, the queued data is still delivered.",
+          "Y"
+        ],
+        [
+          "Clear the slot before the receiver can read anything.",
+          "N"
+        ]
+      ]
+    }
+  }
+]

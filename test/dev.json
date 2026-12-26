@@ -1,0 +1,58 @@
+[
+  {
+    "id": "d0",
+    "note": "Empty queue: bypass the register so the current word reaches the consumer immediately."
+  },
+  {
+    "id": "d1",
+    "note": "空槽时输入先打一拍，下个周期才允许读。"
+  },
+  {
+    "id": "d2",
+    "note": "On a full FIFO, taking one item makes room for a simultaneous new item."
+  },
+  {
+    "id": "d3",
+    "note": "槽满即拒收，即使本次读已获准。"
+  },
+  {
+    "id": "d4",
+    "note": "If the reader and flush coincide, throw the old entry away without a transfer."
+  },
+  {
+    "id": "d5",
+    "note": "清空沿允许把缓存里最后一个字交给已就绪的接收者。"
+  },
+  {
+    "id": "d6",
+    "note": "What happens if a clear overlaps a read?"
+  },
+  {
+    "id": "d7",
+    "note": "原来没存数时，允许透明直通。"
+  },
+  {
+    "id": "d8",
+    "note": "Register the first word even if the consumer is ready."
+  },
+  {
+    "id": "d9",
+    "note": "队列已满，一进一出须同拍发生。"
+  },
+  {
+    "id": "d10",
+    "note": "Full means stop accepting writes, including the cycle of a read."
+  },
+  {
+    "id": "d11",
+    "note": "清空与读重合，取消旧数据交付。"
+  },
+  {
+    "id": "d12",
+    "note": "Retire the old word before applying same-edge flush."
+  },
+  {
+    "id": "d13",
+    "note": "延迟要求尚无结论。"
+  }
+]

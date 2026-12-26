@@ -1,0 +1,362 @@
+{
+  "N01": {
+    "label": "KILL",
+    "pair": "R07",
+    "lang": "zh"
+  },
+  "N02": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N03": {
+    "label": "PIPE",
+    "pair": "Q01",
+    "lang": "en"
+  },
+  "N04": {
+    "label": "KILL",
+    "pair": "R02",
+    "lang": "en"
+  },
+  "N05": {
+    "label": "KILL",
+    "pair": "R10",
+    "lang": "zh"
+  },
+  "N06": {
+    "label": "PIPE",
+    "pair": "Q05",
+    "lang": "en"
+  },
+  "N07": {
+    "label": "DRAIN",
+    "pair": "R01",
+    "lang": "en"
+  },
+  "N08": {
+    "label": "SWAP",
+    "pair": "P10",
+    "lang": "zh"
+  },
+  "N09": {
+    "label": "WAIT",
+    "pair": "P05",
+    "lang": "en"
+  },
+  "N10": {
+    "label": "DRAIN",
+    "pair": "R07",
+    "lang": "zh"
+  },
+  "N11": {
+    "label": "WAIT",
+    "pair": "P02",
+    "lang": "en"
+  },
+  "N12": {
+    "label": "FLOW",
+    "pair": "Q02",
+    "lang": "en"
+  },
+  "N13": {
+    "label": "FLOW",
+    "pair": "Q04",
+    "lang": "en"
+  },
+  "N14": {
+    "label": "KILL",
+    "pair": "R03",
+    "lang": "en"
+  },
+  "N15": {
+    "label": "PIPE",
+    "pair": "Q09",
+    "lang": "zh"
+  },
+  "N16": {
+    "label": "KILL",
+    "pair": "R01",
+    "lang": "en"
+  },
+  "N17": {
+    "label": "PIPE",
+    "pair": "Q07",
+    "lang": "zh"
+  },
+  "N18": {
+    "label": "PIPE",
+    "pair": "Q02",
+    "lang": "en"
+  },
+  "N19": {
+    "label": "WAIT",
+    "pair": "P10",
+    "lang": "zh"
+  },
+  "N20": {
+    "label": "PIPE",
+    "pair": "Q04",
+    "lang": "en"
+  },
+  "N21": {
+    "label": "WAIT",
+    "pair": "P08",
+    "lang": "zh"
+  },
+  "N22": {
+    "label": "DRAIN",
+    "pair": "R05",
+    "lang": "en"
+  },
+  "N23": {
+    "label": "KILL",
+    "pair": "R09",
+    "lang": "zh"
+  },
+  "N24": {
+    "label": "PIPE",
+    "pair": "Q10",
+    "lang": "zh"
+  },
+  "N25": {
+    "label": "SWAP",
+    "pair": "P06",
+    "lang": "zh"
+  },
+  "N26": {
+    "label": "PIPE",
+    "pair": "Q08",
+    "lang": "zh"
+  },
+  "N27": {
+    "label": "KILL",
+    "pair": "R04",
+    "lang": "en"
+  },
+  "N28": {
+    "label": "PIPE",
+    "pair": "Q06",
+    "lang": "zh"
+  },
+  "N29": {
+    "label": "WAIT",
+    "pair": "P03",
+    "lang": "en"
+  },
+  "N30": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N31": {
+    "label": "DRAIN",
+    "pair": "R03",
+    "lang": "en"
+  },
+  "N32": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N33": {
+    "label": "DRAIN",
+    "pair": "R10",
+    "lang": "zh"
+  },
+  "N34": {
+    "label": "FLOW",
+    "pair": "Q01",
+    "lang": "en"
+  },
+  "N35": {
+    "label": "WAIT",
+    "pair": "P06",
+    "lang": "zh"
+  },
+  "N36": {
+    "label": "DRAIN",
+    "pair": "R08",
+    "lang": "zh"
+  },
+  "N37": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N38": {
+    "label": "SWAP",
+    "pair": "P03",
+    "lang": "en"
+  },
+  "N39": {
+    "label": "FLOW",
+    "pair": "Q08",
+    "lang": "zh"
+  },
+  "N40": {
+    "label": "SWAP",
+    "pair": "P05",
+    "lang": "en"
+  },
+  "N41": {
+    "label": "DRAIN",
+    "pair": "R06",
+    "lang": "zh"
+  },
+  "N42": {
+    "label": "SWAP",
+    "pair": "P02",
+    "lang": "en"
+  },
+  "N43": {
+    "label": "WAIT",
+    "pair": "P04",
+    "lang": "en"
+  },
+  "N44": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N45": {
+    "label": "SWAP",
+    "pair": "P07",
+    "lang": "zh"
+  },
+  "N46": {
+    "label": "SWAP",
+    "pair": "P04",
+    "lang": "en"
+  },
+  "N47": {
+    "label": "KILL",
+    "pair": "R08",
+    "lang": "zh"
+  },
+  "N48": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N49": {
+    "label": "SWAP",
+    "pair": "P01",
+    "lang": "en"
+  },
+  "N50": {
+    "label": "SWAP",
+    "pair": "P08",
+    "lang": "zh"
+  },
+  "N51": {
+    "label": "FLOW",
+    "pair": "Q10",
+    "lang": "zh"
+  },
+  "N52": {
+    "label": "KILL",
+    "pair": "R05",
+    "lang": "en"
+  },
+  "N53": {
+    "label": "DRAIN",
+    "pair": "R02",
+    "lang": "en"
+  },
+  "N54": {
+    "label": "KILL",
+    "pair": "R06",
+    "lang": "zh"
+  },
+  "N55": {
+    "label": "WAIT",
+    "pair": "P07",
+    "lang": "zh"
+  },
+  "N56": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N57": {
+    "label": "DRAIN",
+    "pair": "R09",
+    "lang": "zh"
+  },
+  "N58": {
+    "label": "FLOW",
+    "pair": "Q09",
+    "lang": "zh"
+  },
+  "N59": {
+    "label": "WAIT",
+    "pair": "P01",
+    "lang": "en"
+  },
+  "N60": {
+    "label": "FLOW",
+    "pair": "Q05",
+    "lang": "en"
+  },
+  "N61": {
+    "label": "PIPE",
+    "pair": "Q03",
+    "lang": "en"
+  },
+  "N62": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N63": {
+    "label": "FLOW",
+    "pair": "Q07",
+    "lang": "zh"
+  },
+  "N64": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N65": {
+    "label": "DRAIN",
+    "pair": "R04",
+    "lang": "en"
+  },
+  "N66": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N67": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "en"
+  },
+  "N68": {
+    "label": "SWAP",
+    "pair": "P09",
+    "lang": "zh"
+  },
+  "N69": {
+    "label": "ASK",
+    "pair": null,
+    "lang": "zh"
+  },
+  "N70": {
+    "label": "FLOW",
+    "pair": "Q06",
+    "lang": "zh"
+  },
+  "N71": {
+    "label": "WAIT",
+    "pair": "P09",
+    "lang": "zh"
+  },
+  "N72": {
+    "label": "FLOW",
+    "pair": "Q03",
+    "lang": "en"
+  }
+}

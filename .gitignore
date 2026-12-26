@@ -1,0 +1,11 @@
+scope.vcd
+*.vvp
+__pycache__/
+*.gguf
+*.zip
+node_modules/
+.env
+.venv/
+local/
+scratch/
+.DS_Store
